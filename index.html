@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《兄弟》蒸馏档案 · 余华的创作思路</title>
+<style>
+  :root{
+    --ink:#1d2329; --ink-soft:#4a5560; --paper:#fbfaf7; --card:#ffffff;
+    --line:#e3ded4; --cold:#3d5a73; --cold-bg:#eef3f7; --hot:#a8432f; --hot-bg:#fbefeb;
+    --gold:#9a7b3f; --gold-bg:#f7f0dd; --shadow:0 1px 3px rgba(30,35,40,.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-height:1.8;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px 90px;}
+  header{padding:56px 0 40px;border-bottom:2px solid var(--ink);}
+  .kicker{font-size:13px;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:14px;}
+  h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:700;}
+  .sub{font-size:15px;color:var(--ink-soft);}
+  .core{margin-top:26px;padding:22px 26px;background:var(--ink);color:#fff;border-radius:14px;}
+  .core .lab{font-size:12px;letter-spacing:.15em;opacity:.7;}
+  .core .txt{font-size:21px;font-weight:600;margin-top:8px;line-height:1.6;}
+  .core .note{font-size:12.5px;opacity:.75;margin-top:12px;line-height:1.7;}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;}
+  .meta span{font-size:12.5px;background:#eceae3;color:var(--ink-soft);padding:6px 12px;border-radius:20px;}
+  section{margin-top:52px;}
+  .stage-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;}
+  .stage-no{font-size:13px;font-weight:700;color:#fff;background:var(--ink);
+    width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  h2{font-size:23px;margin:0;font-weight:700;}
+  .stage-sub{font-size:13px;color:var(--ink-soft);margin:0 0 22px 42px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow);}
+  h3{font-size:15px;margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .tag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:6px;letter-spacing:.05em;}
+  .tag.cold{background:var(--cold-bg);color:var(--cold);}
+  .tag.hot{background:var(--hot-bg);color:var(--hot);}
+  .tag.gold{background:var(--gold-bg);color:var(--gold);}
+  p{margin:0 0 12px;}
+  .lead{font-size:15px;color:var(--ink-soft);}
+  ol,ul{margin:8px 0 0;padding-left:22px;}
+  li{margin-bottom:11px;}
+  li b{color:var(--ink);}
+  .chain{counter-reset:chain;list-style:none;padding-left:0;margin-top:10px;}
+  .chain li{position:relative;padding-left:38px;margin-bottom:16px;}
+  .chain li::before{counter-increment:chain;content:counter(chain);position:absolute;left:0;top:1px;
+    width:24px;height:24px;background:var(--cold-bg);color:var(--cold);border-radius:7px;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .chain.hotchain li::before{background:var(--hot-bg);color:var(--hot);}
+  .arrow{color:var(--ink-soft);font-size:13px;margin:2px 0 2px 38px;}
+  .quote{border-left:3px solid var(--gold);padding:4px 0 4px 16px;margin:14px 0;color:var(--ink);font-size:14.5px;}
+  .src{font-size:11.5px;color:var(--ink-soft);display:block;margin-top:5px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px;}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-size:12px;color:var(--ink-soft);font-weight:600;letter-spacing:.03em;}
+  td:first-child{font-weight:600;white-space:nowrap;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .flip{perspective:900px;cursor:pointer;height:190px;}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .flip.on .flip-in{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;padding:18px 20px;
+    display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);}
+  .face.front{background:var(--gold-bg);}
+  .face.back{background:#fff;transform:rotateY(180deg);}
+  .face .lab{font-size:11px;color:var(--ink-soft);letter-spacing:.1em;margin-bottom:8px;}
+  .face .big{font-size:16px;font-weight:700;line-height:1.5;}
+  .face .small{font-size:13px;line-height:1.7;color:var(--ink-soft);}
+  .hint{text-align:center;font-size:12px;color:var(--ink-soft);margin:14px 0 0;}
+  .check{list-style:none;padding-left:0;}
+  .check li{padding-left:26px;position:relative;}
+  .check li::before{content:"✓";position:absolute;left:0;color:var(--cold);font-weight:700;}
+  .todo{background:var(--gold-bg);border:1px dashed var(--gold);border-radius:12px;padding:18px 20px;font-size:13.5px;}
+  .todo b{color:var(--gold);}
+  .topic{display:inline-block;background:var(--ink);color:#fff;font-size:12.5px;padding:8px 14px;border-radius:8px;margin:5px 6px 5px 0;}
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);}
+  @media(max-width:640px){h1{font-size:27px;}.grid2{grid-template-columns:1fr;}.core .txt{font-size:18px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">BOOK DISTILLATION · 蒸馏档案</div>
+  <h1>余华《兄弟》· 创作思路蒸馏</h1>
+  <div class="sub">不问"写了什么"，只追"他是怎么搭出来的"——一份照着作者本人说法还原的构思图</div>
+  <div class="core">
+    <div class="lab">一句话内核</div>
+    <div class="txt">用两个极端时代截然不同的语言，写一段兄弟情义怎样被时代和欲望一步步切开。</div>
+    <div class="note">上部铺"因"，下部收"果"。余华自己定调：这部长篇写的是"天翻地覆的造化弄人"。</div>
+  </div>
+  <div class="meta">
+    <span>用途：吃透作者思路</span><span>深度：精馏</span>
+    <span>依据：余华本人访谈与后记</span><span>生成：2026-12-18</span>
+  </div>
+</header>
+
+<section>
+  <div class="stage-head"><span class="stage-no">0</span><h2>定标</h2></div>
+  <p class="stage-sub">先说清这次为什么蒸、蒸给谁</p>
+  <div class="card">
+    <p><b>用途：</b>你要的是"他的思路"，所以这次蒸馏的靶心不是情节梗概，而是<b>余华的构思逻辑</b>——他为什么这么开头、为什么上下部风格不一样、为什么非得让宋钢死。</p>
+    <p><b>受众：</b>你本人——物业项目经理 + 成长中的 AI 短视频博主。所以每一层我都尽量翻成大白话，并在结尾标出能拿去做内容的点。</p>
+    <p><b>数据根基：</b>这次不同以往——我联网抓到了余华本人的一手访谈（三联生活周刊、中国作家网 2026 对谈、出版二十周年直播），"作者思路"这部分有原话撑腰，不是我猜的。</p>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">1</span><h2>建图</h2></div>
+  <p class="stage-sub">先看骨架轮廓和写作时间线，不钻细节</p>
+  <div class="card">
+    <h3>全书要回答的问题</h3>
+    <p class="lead">两个天壤之别的时代，怎么用一段兄弟关系装下？——余华把"时代"从背景拉成了现场。</p>
+    <h3 style="margin-top:20px;">写作时间线（作者亲自交代）</h3>
+    <table>
+      <tr><th>时间</th><th>发生了什么</th></tr>
+      <tr><td>1995 年</td><td>第一次出国，外国记者惊讶他经历了两个截然不同的时代，他意识到"宝藏就在我身边"</td></tr>
+      <tr><td>1996 年</td><td>动笔写了两三万字（上部开头：李光头偷窥、被揪住游街）后放下</td></tr>
+      <tr><td>2004 年</td><td>重启，一年多写完。他说这是"命运的安排"——因为后面八年变化更疯狂</td></tr>
+      <tr><td>2005 / 2006</td><td>上部、下部分别出版，共 50 多万字</td></tr>
+    </table>
+    <div class="quote">"一个西方人活四百年才能经历这样两个天壤之别的时代，一个中国人只需四十年就经历了。"
+      <span class="src">——余华《兄弟》后记</span></div>
+    <div class="quote">"2004 年才是写这部小说的最佳时机。"
+      <span class="src">——余华，三联生活周刊访谈</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">2</span><h2>拆骨架</h2></div>
+  <p class="stage-sub">这是"他的思路"最核心的部分——铺垫链条</p>
+  <div class="card">
+    <p class="lead">评论者朱伟指出：这本书结构精妙在"极尽铺垫之能事"，一般作家不会这么写。<b>上部每一笔，几乎都是为下部埋的钉子。</b></p>
+  </div>
+  <div class="card">
+    <h3><span class="tag cold">上部</span> 文革 · 铺垫"因"（压抑，克制语言）</h3>
+    <ol class="chain">
+      <li><b>开头：14 岁李光头偷窥。</b>看见 5 个屁股，最重要的是林红的。余华用一整节写全镇人对林红屁股的兴趣。</li>
+      <li class="arrow">↓ 一石三鸟：既铺垫了林红，也铺垫了李光头的生意脑袋（他用这个"稀缺资源"蹭面条）</li>
+      <li><b>"有其父必有其子"的引子。</b>李光头偷窥 → 引出他父亲偷窥、淹死在粪坑 → 宋凡平走进这个家庭。</li>
+      <li><b>宋凡平越高大，摔得越惨。</b>写他在灯光球场一手举起两个儿子、抱起李兰，是为了铺垫一年后他为兑现承诺去上海接李兰、被活活打死。</li>
+      <li><b>惨到极致的细节：</b>李兰的钱只够买最小薄棺材，装不下宋凡平，只能砸断膝盖把小腿折上去——"膝盖显然是隐喻"。</li>
+      <li><b>李兰之死再铺垫宋钢。</b>临终让宋钢答应：不管李光头做了什么坏事都要照顾他。</li>
+      <li class="arrow">↓ 结出承诺："剩一碗饭，我会让李光头吃；剩一件衣服，我会让李光头穿。"</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="tag hot">下部</span> 改革 · 收"果"（狂欢，放纵语言）</h3>
+    <ol class="chain hotchain">
+      <li><b>李光头当上福利厂厂长</b>，认定林红非他莫属。但他越追，越把林红推向宋钢。</li>
+      <li><b>变了味的兄弟情。</b>李光头蛮横地说"林红是我的"，拿兄弟要挟，宋钢就伤害林红；宋钢要自杀时，李光头一句"兄弟也一样宰了"反倒点醒了自己。</li>
+      <li><b>最暖的一幕：</b>李光头落难，宋钢用林红给的零花钱救济他，两人在垃圾堆前一起吃饭——上部那句承诺在这里兑了现。</li>
+      <li><b>悲剧的伏笔：</b>李光头发达后让宋钢当副总裁、给林红钱，却嘱咐"不能让宋钢知道"；宋钢却因"我没有这个能力"的自卑拒绝。两人都合情合理，错就错在没说破。</li>
+      <li><b>宋钢走江湖。</b>为了兑现"让妻子无忧无虑过一辈子"，跟上周游，甚至做假胸手术推销"丰乳霜"。</li>
+      <li><b>致命转折：</b>李光头买来奔驰宝马让林红揭幕，她忧郁、苦笑、直到哀求地喊宋钢的名字；而李光头给了她从未有过的性愉悦——伦理问题瞬间变成锋利逻辑。</li>
+      <li><b>结局：</b>历尽艰辛只挣回 3 万元回乡的宋钢，卧轨自杀。遗书："哪怕天翻地覆慨而慷了，我们还是兄弟。"</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>上下部为什么必须两个味儿？（余华亲自回答）</h3>
+    <div class="quote">"很多人质疑上部和下部叙述风格为什么不一样。我的回答是：它们必须不一样。上部写一个特殊的年代，社会形态简单、压抑，写法也相对单纯；下部写改革开放以后，八仙过海，群魔乱舞，那是一个狂欢时代，必须用狂欢的方式叙述。"
+      <span class="src">——余华 × 张旭东，中国作家网 2026 对谈</span></div>
+    <div class="quote">"不能用狂欢方式写上部，也不能用压抑方式写下部，两部分也没法达成妥协。"
+      <span class="src">——余华，同上</span></div>
+    <p class="lead" style="margin-top:14px;">换个说法：不是他写崩了、风格不统一，而是<b>他要让语言本身长得像那个时代</b>。用写文革的笔写改革，写不出那种"群魔乱舞"。</p>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">3</span><h2>萃要素</h2></div>
+  <p class="stage-sub">人物谱、金句、反常识点</p>
+  <div class="card">
+    <h3>人物谱（余华怎么摆布每个人）</h3>
+    <table>
+      <tr><th>人物</th><th>欲望</th><th>手段／命运</th><th>在结构里的作用</th></tr>
+      <tr><td>宋凡平</td><td>守护家庭、兑现承诺</td><td>魁伟乐观→被打死、薄棺断膝</td><td>铺垫宋钢的"根"，苦难中的尊严</td></tr>
+      <tr><td>李兰</td><td>安稳幸福</td><td>被宋凡平的魁伟卫护→病逝</td><td>用遗言把两兄弟绑在一起</td></tr>
+      <tr><td>李光头</td><td>出人头地＋占有林红</td><td>胆大、有组织能力、生意脑袋→巨富却众叛亲离</td><td>时代的宠儿；张旭东说他也有"天真的一面"，向往被爱</td></tr>
+      <tr><td>宋钢</td><td>让妻子无忧无虑、守住承诺</td><td>勤劳隐忍、本分→下岗、一无所有、卧轨</td><td>"有其父必有其子"，旧道德的殉道者</td></tr>
+      <tr><td>林红</td><td>被珍视</td><td>在两兄弟间被牵扯</td><td>两兄弟的"结蒂"，悲剧的转轴</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3><span class="tag gold">金句库</span> 均出自余华本人访谈／后记，附出处</h3>
+    <div class="quote">"《活着》是我的幸运，但《兄弟》是我认为自己最重要的作品。它写得太大了。"<span class="src">——余华 × 张旭东，中国作家网 2026</span></div>
+    <div class="quote">"上部写宋凡平的死与李兰的死，目的都是铺垫宋钢……下半部则是锋利地切割兄弟的内涵。"<span class="src">——朱伟，三联生活周刊《温暖与百感交集的旅程》</span></div>
+    <div class="quote">"林红是两兄弟的结蒂……其卧轨，实际就构成比他父亲之死更深刻的悲剧效益。"<span class="src">——朱伟，同上</span></div>
+    <div class="quote">"'文革'是一个极端，今天是另一个极端，是'文革'的极端压抑反弹出了今天的极端放荡；压抑与放荡，从两个极端，都开放出黑色的恶之花。"<span class="src">——余华创作日记，转引自三联生活周刊</span></div>
+    <div class="quote">"我需要使人人意识到，我们需要自救。"<span class="src">——余华，转引自三联生活周刊</span></div>
+    <div class="quote">"写什么是一种等待，是被动的；怎么写则是主动地走过去。"<span class="src">——余华 × 张旭东，中国作家网 2026</span></div>
+    <div class="quote">"作家要做的，就是为这个时代找到适合它的表现方式。"<span class="src">——张旭东评余华，中国作家网 2026</span></div>
+  </div>
+  <div class="card">
+    <h3>反常识点（最值得记住的四条）</h3>
+    <ul>
+      <li><b>"混蛋"才可能是时代的正面形象。</b>李光头是混世魔王，但余华和张旭东都指出他向往正常生活、希望有人真爱他——四十年的写作提供的是一系列"关于我们自己"的诚实形象。</li>
+      <li><b>风格不统一是故意的。</b>上下部落差不是败笔，是余华的核心设计："它们必须不一样。"</li>
+      <li><b>宋钢之死比父亲之死更惨。</b>父亲是政治运动调动兽性，宋钢是金钱构成的权力"从更深刻的内心"杀人。</li>
+      <li><b>不是简单的"伦理颠覆"。</b>这个三角关系"转了一圈而颠倒"，根子在两个时代社会形态的颠倒。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">4</span><h2>提纯内核</h2></div>
+  <p class="stage-sub">把整本书熔成一句，再挖出作者没说出口的前提</p>
+  <div class="card">
+    <h3>一句话内核（20 字测试）</h3>
+    <p style="font-size:18px;font-weight:600;">两种时代语言，一段兄弟情义被时代与欲望切开。</p>
+    <h3 style="margin-top:20px;">作者的三个隐含前提</h3>
+    <ol>
+      <li><b>时代是极端的。</b>压抑会反弹成放荡，两个极端都开"恶之花"。</li>
+      <li><b>怎么写比写什么重要。</b>一个作家不能用同一套叙述系统套所有题材；每个时代都得配自己的语言。</li>
+      <li><b>正面写时代，叙述就会"开放"。</b>以前作品是"回收式"找角度，《兄弟》是第一次正面写两个极端时代，不由自主变成开放式。</li>
+    </ol>
+    <h3 style="margin-top:20px;">永恒 vs 局限</h3>
+    <div class="grid2">
+      <div style="background:var(--cold-bg);padding:16px 18px;border-radius:10px;">
+        <b style="color:var(--cold);">永恒（任何时代都成立）</b>
+        <ul style="font-size:13.5px;"><li>造化弄人</li><li>共苦容易、同甘难</li><li>承诺的重量与尊严的价值</li><li>金钱权力对内心的侵蚀</li></ul>
+      </div>
+      <div style="background:var(--hot-bg);padding:16px 18px;border-radius:10px;">
+        <b style="color:var(--hot);">局限（特定时代的印记）</b>
+        <ul style="font-size:13.5px;"><li>"垃圾西装"、处美人大赛、易拉罐</li><li>丰乳霜、走江湖推销</li><li>90 年代的具体社会场景</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">5</span><h2>迁移结晶</h2></div>
+  <p class="stage-sub">把书里的东西变成你的——点卡片翻面看"我的案例"</p>
+  <div class="grid2">
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="face front"><div class="lab">结晶卡 01 · 观点</div><div class="big">共苦容易，同甘难。<br>检验一段关系，看它顺境里的样子。</div></div>
+      <div class="face back"><div class="lab">我的案例 · 可用场景</div><div class="small">宋钢和李光头在垃圾堆前分一碗饭是兄弟，等李光头成了巨富、宋钢下岗，情义就裂了。做项目、带团队、谈合作同理：分利益的时候，才是关系真相浮出水面的时候——所以规则要立在情分前面。</div></div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="face front"><div class="lab">结晶卡 02 · 观点</div><div class="big">好作品不必"风格统一"。<br>形式要配得上内容。</div></div>
+      <div class="face back"><div class="lab">我的案例 · 可用场景</div><div class="small">我一直以为前后一致的才是专业。余华说上下部必须两个味儿。做短视频也一样：讲物业投诉的片子要冷静克制，讲社区温情的片子就该暖——别一套模板套所有题材。</div></div>
+    </div></div>
+    <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-in">
+      <div class="face front"><div class="lab">结晶卡 03 · 观点</div><div class="big">铺垫决定爆发。<br>前面埋得越深，后面刀得越准。</div></div>
+      <div class="face back"><div class="lab">我的案例 · 可用场景</div><div class="small">余华写宋凡平越高大，就是为了摔得越惨。写脚本、做提案同理：先把"这个人有多在乎"立起来，后面的反转才扎心。做物业服务方案也是——先讲业主的期待有多高，再讲你怎么兑现，说服力才强。</div></div>
+    </div></div>
+  </div>
+  <p class="hint">（点一下卡片翻到背面，再点翻回来）</p>
+  <div class="card" style="margin-top:22px;">
+    <h3>费曼复述 · 三句话讲给外行</h3>
+    <p>① 余华想用一个家庭的两兄弟，装下中国改革开放前后两个天翻地覆的时代。② 上半部写文革，他把人写得越有尊严，摔得越惨，全是给下半部埋伏笔。③ 下半部写发财，本分的哥哥穷困潦倒、混蛋的弟弟成了首富，最后哥哥卧轨——他用两段完全不一样的文风，讲清了一个道理：时代翻脸比翻书快，情义扛不扛得住，才是真章。</p>
+  </div>
+  <div class="card">
+    <h3><span class="tag hot">内容化</span> 可直接拿去做的短视频选题</h3>
+    <span class="topic">余华凭什么说《兄弟》比《活着》更重要？</span>
+    <span class="topic">同一本书，凭什么上半部和下半部像两个人写的</span>
+    <span class="topic">"剩一碗饭给哥哥吃"：一句话看懂兄弟情</span>
+    <span class="topic">混蛋为何成了时代的正面主角</span>
+    <span class="topic">宋钢为什么必须死？余华下的三步棋</span>
+    <p class="src" style="margin-top:12px;">钩子建议：开场直接用"《活着》是他的幸运，但《兄弟》才是他最重要的作品"这句原话——反差 + 权威，天然留人。</p>
+  </div>
+</section>
+
+<section>
+  <div class="stage-head"><span class="stage-no">6</span><h2>校验封存</h2></div>
+  <p class="stage-sub">五道检查 + 诚实标出我手上数据的边界</p>
+  <div class="card">
+    <h3>纯度自检</h3>
+    <ul class="check">
+      <li>失真：每个观点都能指回访谈原话或明标出处</li>
+      <li>出处：金句标了来源；未冒充小说正文逐字引文</li>
+      <li>密度：删掉任一节点内核仍完整</li>
+      <li>覆盖：上部铺垫链、下部切割链、语言差异、人物结局都有落点</li>
+      <li>可用：3 张结晶卡都配了你的工作/创作场景</li>
+    </ul>
+  </div>
+  <div class="todo">
+    <b>待核对清单（唯一需要你动手的地方）</b><br>
+    这次"作者思路"部分建立在余华本人访谈上，已经扎实，不需要你核对。<b>唯一一处我刻意没写死的是：小说正文的逐字原句。</b>如果你要在视频里大段念原文（比如宋钢遗书、李兰临终嘱托的完整措辞），请在你手上的正式版本里翻到对应段落核对——上面出现的短句我按访谈转述，措辞可能与印刷版略有出入。这是你书上有、我手上没有的数据，我不拿记忆冒充。
+  </div>
+</section>
+
+<footer>
+  蒸馏依据：三联生活周刊《温暖与百感交集的旅程》（朱伟）· 中国作家网《余华×张旭东：春水向东流，时代与写作的拐弯处》（2026）· 网易《余华：不可能不焦虑》（出版二十周年直播）· 澎湃新闻访谈。<br>
+  本档案由 book-distillation 技能按七阶段流程生成 · 蒸馏不等于读原著，想体会语言本身，还得回到那 50 万字。
+</footer>
+</div>
+<script>
+</script>
+</body>
+</html>
